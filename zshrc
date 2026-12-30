@@ -1,5 +1,9 @@
 # Prompt: usuário@host diretório
 PROMPT='%F{green}[%n@%m %~]%f '
+#gancho de ls na pasta
+chpwd() {
+  ls
+}
 
 # Zinit
 ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
