@@ -56,7 +56,7 @@ alias vim='nvim'
 alias c='clear'
 
 # Integrações
-eval "$(fzf --zsh)"
+#eval "$(fzf --zsh)" # no ubuntu noa funciona por usar uma versao antiga, tem a config complementar no fim do arquivo
 eval "$(zoxide init zsh)"
 [[ -r /usr/share/doc/fzf/examples/key-bindings.zsh ]] &&
   source /usr/share/doc/fzf/examples/key-bindings.zsh
