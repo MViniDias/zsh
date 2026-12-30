@@ -1,6 +1,7 @@
 # Prompt: usuário@host diretório
 #PROMPT='%F{green}[%n@%m %~]%f '
-PROMPT='[%F{green}%n%f@%F{green}%m%f %~] '
+#PROMPT='[%F{green}%n%f@%F{green}%m%f %~] '
+PROMPT='[%F{green}%n@%m%f %~] '
 
 # gancho de ls
 chpwd() {
