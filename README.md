@@ -5,7 +5,8 @@ Minha configuração do Zsh:
 editar zsh
 ```bash
 nano ~/.zshrc
-´´
-recarregar zshg
+
+```
+recarregar zsh
 ```bash
 source ~/.zshrc
