@@ -1,8 +1,9 @@
-# Prompt: usuário@host diretório
-PROMPT='%F{green}[%n@%m %~]%f '
-#gancho de ls na pasta
+# Prompt: usuário branco, host verde e diretório
+PROMPT='[%F{white}%n%f@%F{green}%m%f %~] '
+
+# Executa ls ao entrar em uma pasta
 chpwd() {
-  ls
+  command ls --color=auto
 }
 
 # Zinit
@@ -15,25 +16,37 @@ fi
 
 source "$ZINIT_HOME/zinit.zsh"
 
-# Plugins
+# Completions extras: carregue antes de compinit
 zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
+
+# Sistema de completamento do zsh
+autoload -Uz compinit
+compinit
+
+# Busca difusa nas opções do Tab: depois de compinit
 zinit light Aloxaf/fzf-tab
+
+# Outros plugins
+zinit light zsh-users/zsh-autosuggestions
 
 # Snippets do Oh My Zsh
 zinit snippet OMZL::git.zsh
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
 zinit snippet OMZP::archlinux
+zinit snippet OMZP::command-not-found
 
-# Completação
-autoload -Uz compinit
-compinit
 zinit cdreplay -q
 
+# Estilo do completamento
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-zstyle ':completion:*' menu select
+zstyle ':completion:*' menu no
+zstyle ':completion:*:descriptions' format '[%d]'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
+# Prévia dos diretórios no fzf-tab
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color=auto $realpath'
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color=auto $realpath'
 
 # Teclas
 bindkey -e
@@ -45,9 +58,12 @@ bindkey '^[w' kill-region
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=5000
 SAVEHIST=5000
-setopt APPEND_HISTORY SHARE_HISTORY
-setopt HIST_IGNORE_SPACE HIST_IGNORE_ALL_DUPS
-setopt HIST_SAVE_NO_DUPS HIST_FIND_NO_DUPS
+HISTDUP=ERASE
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_SPACE
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_SAVE_NO_DUPS
 
 # Aliases
 alias ls='ls --color=auto'
@@ -56,7 +72,7 @@ alias c='clear'
 
 # Integrações
 eval "$(fzf --zsh)"
-eval "$(zoxide init zsh)"
+eval "$(zoxide init --cmd cd zsh)"
 
-# Destaque de sintaxe — deixe por último
+# Destaque de sintaxe — carregue por último
 zinit light zsh-users/zsh-syntax-highlighting
