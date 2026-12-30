@@ -83,6 +83,8 @@ setopt HIST_SAVE_NO_DUPS
 
 # Aliases
 alias ls='ls --color=auto'
+alias la='ls -la'
+alias ll='ls -l'
 alias vim='nvim'
 alias c='clear'
 
