@@ -12,7 +12,7 @@ recarregar zsh
 source ~/.zshrc
 
 ```
-conteudo do zshrc
+conteudo do zshrc do meu arch linux
 ```bash
 # Prompt: usuário branco, host verde e diretório
 PROMPT='[%F{white}%n%f@%F{green}%m%f %~] '
