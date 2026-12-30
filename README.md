@@ -1,6 +1,7 @@
-# zsh
-minha configuracao do zsh
+# Zsh
+
+Minha configuração do Zsh:
+
 ```bash
 nano ~/.zshrc
-```bash
 source ~/.zshrc
